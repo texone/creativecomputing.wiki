@@ -63,8 +63,20 @@ The annotation has some optional parameters that you can add, so far you can see
 		_myController = new CCP5Controller(this);
 	}
 ```
-Now when you start the app you will for the first time see the control interface.
+Now when you start the app you will see the control interface.
 
 [[/images01/image01.png]]
 
 So for now you can't see much. Notice the different elements of the control interface. 
+
+[[/images01/image02.png]]
+
+So far we will only look at the control browser. 
+
+[[/images01/image03.png]]
+
+The variables you want to control are inside an object your application. So to get to the controls you have to open the object tab by clicking on it.
+
+[[/images01/image03.png]]
+
+Now you see number boxes for all the variables you have annotated. You can control them by mouse and keyboard. To do so click in the numberbox you want to control. For control by mouse you simply click and drag draging upwards will increase the value dragging downwards will decrease it. The amount is dependent on the cursor position. You will always change the digits before the cursor. Control by keyboard works the same click into the numberbox to increase press the up arrow button to decrease the down arrow button. Again the amount is based on the cursor position. You can also simply enter values. Note you can also enter mathematical expressions.
