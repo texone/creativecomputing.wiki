@@ -65,6 +65,6 @@ The annotation has some optional parameters that you can add, so far you can see
 ```
 Now when you start the app you will for the first time see the control interface.
 
-`![Alt Image Text](path/or/url/to.jpg "Optional Title")`
+![](https://github.com/username/repository/blob/master/img/octocat.png)
 
 So for now you can't see much. Notice the different elements of the control interface. 
