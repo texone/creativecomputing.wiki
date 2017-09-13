@@ -65,6 +65,6 @@ The annotation has some optional parameters that you can add, so far you can see
 ```
 Now when you start the app you will for the first time see the control interface.
 
-![](https://github.com/texone/creativecomputing.wiki/blob/master/images01/image01.png)
+![](/images01/image01.png)
 
 So for now you can't see much. Notice the different elements of the control interface. 
