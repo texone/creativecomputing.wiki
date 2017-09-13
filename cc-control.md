@@ -83,6 +83,6 @@ Now you see number boxes for all the variables you have annotated. You can contr
 
 [[/images01/image05.png | height="50%" width="50%"]]
 
-![test image size](/images01/image05.png){:height="50%" width="50%"}
+![GitHub Logo](/images01/image05.png)
 
 The amount is dependent on the cursor position. You will always change the digits before the cursor. Control by keyboard works the same click into the numberbox to increase press the up arrow button to decrease the down arrow button. Again the amount is based on the cursor position. You can also simply enter values. Note you can also enter mathematical expressions.
