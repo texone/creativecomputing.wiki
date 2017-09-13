@@ -81,7 +81,7 @@ The variables you want to control are inside an object your application. So to g
 
 Now you see number boxes for all the variables you have annotated. You can control them by mouse and keyboard. To do so click in the numberbox you want to control. For control by mouse you simply click and drag draging upwards will increase the value dragging downwards will decrease it. 
 
-[[/images01/image05.png | width=300]]
+[[/images01/image05.png | height="50%" width="50%"]]
 
 ![test image size](/images01/image05.png){:height="50%" width="50%"}
 
