@@ -8,6 +8,8 @@ and classes. cc-control scans through your application and searches for code ele
 to change them. The handle implements features to read and write an element and to store its content. On top of the handle is the control this is a userinterface implementation to interact 
 with your application with an ui. 
 
+## basic workflow
+
 So how does it work? Lets start with a simple example. We have an application that contains some values we want to change. 
 
 ```java 
@@ -83,4 +85,50 @@ Now you see number boxes for all the variables you have annotated. You can contr
 
 [[/images01/image05.png]]
 
-The amount is dependent on the cursor position. You will always change the digits before the cursor. Control by keyboard works the same click into the numberbox to increase press the up arrow button to decrease the down arrow button. Again the amount is based on the cursor position. You can also simply enter values. Note you can also enter mathematical expressions.
+The amount is dependent on the cursor position. You will always change the digits before the cursor. Control by keyboard works the same click into the numberbox to increase press the up arrow button to decrease the down arrow button. Again the amount is based on the cursor position. You can also simply enter values. Note you can also enter mathematical expressions like 1 / 3 this will be resolved to 0.33
+
+[[/images01/image06.png]]
+
+## timeline
+
+With control ui you can also animate your variables in a timeline. To do so right click on the control in the control browser and click *Add To Timeline* in the menue.
+
+[[/images01/image07.png]]
+
+As you can see a new track appears in the timeline.
+
+### basic timeline control
+
+[[/images01/image08.png]]
+
+Every track has a track control and a track data area. In the track control area you can mute the track output with the mute button. The value range can be set with the minimum and maximum numberboxes they work the same as the variable controls.
+
+[[/images01/image09.png]]
+
+We create a track for the x value and change the minimum value to 0 and the maximum value to 500 we can now animate the value between 0 and 500. To animate the value you can create control points by double clicks into to the track data area the x position represents the time the y position the value scaling from the minimum value at the bottom to the maximum value at the top.
+
+### playback and zooming
+
+[[/images01/image10.png]]
+
+There are different controls to control the timeline playback. You start and stop the timeline playback with the play stop button. You can see the current playback time in the time field. The playback speed can be adjusted with the speed field. With the bpm button you can switch to a bpm based ruler in the bpm field you can adjust the bpm field. 
+
+[[/images01/image11.png]]
+
+To define a loop when playing back click and drag in the upper half of the time ruler and you select the time range to be looped. To move the loop section click in its center and drag. To resize it click and drag at the edges of the loop range. You can define a new loop by clicking and dragging outside of the loop.
+
+To skip through the timeline you can click in the lower half of the time ruler to jump to certain time or click and drag to drag through the timeline. The play header will follow the mouse.
+
+[[/images01/image12.png]]
+
+There are two ways to zoom the first is to press alt and than click and dragg the mouse while alt is still pressed. Vertical drag results in zoom horizontal drag in movement. This allows to zoom and move the timeline at once. Alternatively you can use the zoom slider in the timeline controls to zoom and the horizontal scrollbar. Note that the scrollbar does only appear if there are control point outside of the view range. 
+
+### file handling
+
+To save your timeline go to File -> Save in the menue and save the timeline using the appearing file chooser. With File -> Load you can open a timeline document with File -> New you create a new document.
+
+## next steps
+
+The CCProperty annotation can contain further optional parameters. So you can add the min and max values to predefine the value range for you numeric variables.
+
+Control-ui is flexible in mapping controls to your code it not only scans through the application but recursively through all objects annotated with the CCProperty tag. 
