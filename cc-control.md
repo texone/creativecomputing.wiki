@@ -1,3 +1,11 @@
+- [control ui](#control-ui)
+  * [basic workflow](#basic-workflow)
+  * [timeline](#timeline)
+    + [basic timeline control](#basic-timeline-control)
+    + [playback and zooming](#playback-and-zooming)
+    + [file handling](#file-handling)
+  * [next steps](#next-steps)
+
 # control ui
 
 cc-control is a flexible control interface that generates ui elements based on your code. cc-control uses javas reflection features to step through your application and generate a ui 
