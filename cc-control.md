@@ -119,7 +119,7 @@ We create a track for the x value and change the minimum value to 0 and the maxi
 
 [[/images01/image10.png]]
 
-There are different controls to control the timeline playback. You start and stop the timeline playback with the play stop button. You can see the current playback time in the time field. The playback speed can be adjusted with the speed field. With the bpm button you can switch to a bpm based ruler in the bpm field you can adjust the bpm field. 
+There are different controls to control the timeline playback. You start and stop the timeline playback with the play stop button. You can see the current playback time in the time field. You can also enter values directly into the timefield, you have to ensure that you keep the right format. `hh:mm:ss:millis` The playback speed can be adjusted with the speed field. With the bpm button you can switch to a bpm based ruler in the bpm field you can adjust the bpm field. 
 
 [[/images01/image11.png]]
 
@@ -140,3 +140,166 @@ To save your timeline go to File -> Save in the menue and save the timeline usin
 The CCProperty annotation can contain further optional parameters. So you can add the min and max values to predefine the value range for you numeric variables.
 
 Control-ui is flexible in mapping controls to your code it not only scans through the application but recursively through all objects annotated with the CCProperty tag. 
+
+```java 
+public class QuadRendering extends PApplet {
+	
+	private CCP5Controller _myController;
+	
+	private class Quad{
+		@CCProperty(name = "x", min = 0, max = 500)
+		private float _cX = 300;
+		@CCProperty(name = "y", min = 0, max = 500)
+		private float _cY = 100;
+		@CCProperty(name = "width", min = 0, max = 200)
+		private float _cWidth = 100;
+		@CCProperty(name = "height", min = 0, max = 200)
+		private float _cHeight = 100;
+		
+		public void draw() {
+			rect(_cX, _cY, _cWidth, _cHeight);
+		}
+	}
+	
+	@CCProperty(name = "quad")
+	private Quad _cQuad = new Quad();
+	
+	public void setup() {
+
+		noStroke();
+		fill(0, 100);
+		_myController = new CCP5Controller(this);
+	}
+
+	public void draw() {
+		background(255);
+		_cQuad.draw();
+	}
+
+	public void settings() {
+		size(800, 600);
+	}
+
+	static public void main(String[] passedArgs) {
+		String[] appletArgs = new String[] { QuadRendering.class.getName() };
+		if (passedArgs != null) {
+			PApplet.main(concat(appletArgs, passedArgs));
+		} else {
+			PApplet.main(appletArgs);
+		}
+	}
+}
+```
+
+We have moved the variables to a new class Quad and added a variable _cQuad that is annotated with CCProperty. Note we also added min max values to the property annotations inside the quad class.
+
+[[/images01/image13.png]]
+
+Notice the changes in the control ui. If you double click on app the quick access browser you see the quad instance. The quick access browser helps you navigating through bigger projects by only showing the annotated property objects, by selecting an object in the quick access browser you only see the controls for this object. 
+
+In the control browser you do now have the the controls inside the quad tab which is placed inside the app tab.The quad controls are colored red. Controlui automatically colors the control object instances on application level for better overview, also the tracks are colored red. 
+
+Because we have added min max values you now also have sliders plus the number box, you can now control the values with the slider or with the number box that is now also limited to the min max values. Note that the min max values in the timeline are also automatically set. 
+
+```java 
+private CCP5Controller _myController;
+	
+	private class Quad{
+		@CCProperty(name = "x", min = 0, max = 500)
+		private float _cX = 300;
+		@CCProperty(name = "y", min = 0, max = 500)
+		private float _cY = 100;
+		@CCProperty(name = "width", min = 0, max = 200)
+		private float _cWidth = 100;
+		@CCProperty(name = "height", min = 0, max = 200)
+		private float _cHeight = 100;
+		
+		public void draw() {
+			rect(_cX, _cY, _cWidth, _cHeight);
+		}
+	}
+	
+	@CCProperty(name = "quad 1")
+	private Quad _cQuad1 = new Quad();
+
+	
+	@CCProperty(name = "quad 2")
+	private Quad _cQuad2 = new Quad();
+	
+	public void setup() {
+
+		noStroke();
+		fill(0, 100);
+		_myController = new CCP5Controller(this);
+	}
+
+	public void draw() {
+		background(255);
+		_cQuad1.draw();
+		_cQuad2.draw();
+	}
+```
+In the next step we add a second quad to our application.
+
+[[/images01/image14.png]]
+
+Again the object is added to the quick access browser and we see one more different colored control tab in the control browser.
+
+```java 
+private CCP5Controller _myController;
+	
+	private CCP5Controller _myController;
+	
+	private class Quad{
+		@CCProperty(name = "x", min = 0, max = 500)
+		private float _cX = random(0,500);
+		@CCProperty(name = "y", min = 0, max = 500)
+		private float _cY = random(0,500);;
+		@CCProperty(name = "width", min = 0, max = 200)
+		private float _cWidth = random(0,200);;
+		@CCProperty(name = "height", min = 0, max = 200)
+		private float _cHeight = random(0,200);;
+		
+		public void draw() {
+			rect(_cX, _cY, _cWidth, _cHeight);
+		}
+	}
+	
+	@CCProperty(name = "quad list")
+	private List<Quad> _cQuadList = new ArrayList<>();
+
+	
+	@CCProperty(name = "quad map")
+	private Map<String, Quad> _cQuadMap = new LinkedHashMap<>();
+	
+	public void setup() {
+
+		noStroke();
+		fill(0, 100);
+		
+		for(int i = 0; i < 5;i++) {
+			_cQuadList.add(new Quad());
+		}
+		
+		_cQuadMap.put("quad a", new Quad());
+		_cQuadMap.put("quad b", new Quad());
+		_cQuadMap.put("quad c", new Quad());
+		
+		_myController = new CCP5Controller(this);
+	}
+
+	public void draw() {
+		background(255);
+		for(Quad myQuad:_cQuadList) {
+			myQuad.draw();
+		}
+		for(Quad myQuad:_cQuadMap.values()) {
+			myQuad.draw();
+		}
+	}
+```
+Control-ui can also handle javas collection classes List and map so in this example you see how the usage of lists and maps does reflect in the interface.
+
+[[/images01/image15.png]]
+
+As you can see we have a couple of more object in the quick access and the control browser. For lists the objects in the ui are named by the list index, for maps they are named by the keys. Note that you have to use LinkedHashMaps to keep the order of insertion for the ui.
