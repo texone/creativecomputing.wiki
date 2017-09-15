@@ -5,6 +5,9 @@
     + [playback and zooming](#playback-and-zooming)
     + [file handling](#file-handling)
   * [next steps](#next-steps)
+    + [objects](#objects)
+    + [multiple object instances](#multiple-object-instances)
+    + [use javas collection classes](#use-javas-collection-classes)
 
 # control ui
 
@@ -139,6 +142,8 @@ To save your timeline go to File -> Save in the menue and save the timeline usin
 
 The CCProperty annotation can contain further optional parameters. So you can add the min and max values to predefine the value range for you numeric variables.
 
+### objects
+
 Control-ui is flexible in mapping controls to your code it not only scans through the application but recursively through all objects annotated with the CCProperty tag. 
 
 ```java 
@@ -201,6 +206,8 @@ In the control browser you do now have the the controls inside the quad tab whic
 
 Because we have added min max values you now also have sliders plus the number box, you can now control the values with the slider or with the number box that is now also limited to the min max values. Note that the min max values in the timeline are also automatically set. 
 
+### multiple object instances
+
 ```java 
 private CCP5Controller _myController;
 	
@@ -244,6 +251,8 @@ In the next step we add a second quad to our application.
 [[/images01/image14.png]]
 
 Again the object is added to the quick access browser and we see one more different colored control tab in the control browser.
+
+### use javas collection classes
 
 ```java 
 private CCP5Controller _myController;
