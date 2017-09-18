@@ -1,3 +1,4 @@
 Welcome to the creativecomputing wiki!
 
-[timeline](timeline)
+## check the creative computing control ui
+* [Basic Introduction](cc-control)
