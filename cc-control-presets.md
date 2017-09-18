@@ -1,3 +1,7 @@
+- [control ui data and preset handling](#control-ui-data-and-preset-handling)
+  * [handle subpresets](#handle-subpresets)
+  * [copy data](#copy-data)
+
 # control ui data and preset handling
 
 with cc-control you can not only control your application but also save and load presets. You can create a preset on any level of your ui tree. To do so simply right click on the control object tab and choose *add preset*.
